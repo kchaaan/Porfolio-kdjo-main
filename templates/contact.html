@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Contact | KD & JO Portfolio Hub{% endblock %}
+{% block content %}
+
+<section class="pt-28 pb-10 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">
+      Get In <span class="gradient-text">Touch</span>
+    </h1>
+    <p class="text-gray-400 text-lg" data-aos="fade-up" data-aos-delay="100">Have a project in mind? Let's talk and build something amazing together.</p>
+  </div>
+</section>
+
+<section class="py-12 px-4">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+
+    <!-- Contact Form -->
+    <div class="glass-card rounded-2xl p-8" data-aos="fade-right">
+      <h2 class="text-2xl font-bold mb-6">Send a Message</h2>
+      <div id="contact-success" class="hidden mb-4 p-4 rounded-xl bg-purple-900/40 border border-purple-500/40 text-accent text-sm">
+        <i class="fas fa-check-circle mr-2"></i>Message sent! We'll get back to you soon.
+      </div>
+      <div id="contact-error" class="hidden mb-4 p-4 rounded-xl bg-red-900/40 border border-red-500/40 text-red-400 text-sm">
+      <i class="fas fa-exclamation-circle mr-2"></i>Something went wrong. Please try again.
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="form-label">Full Name</label>
+          <input id="contact-name" type="text" placeholder="Your Name" class="ai-input w-full" />
+        </div>
+        <div>
+          <label class="form-label">Email Address</label>
+          <div style="position: relative;">
+            <input id="contact-email" type="text" placeholder="your@email.com" class="ai-input w-full"
+              autocomplete="off"
+              oninput="filterEmails(this)"
+              onfocus="showEmails()"
+              onblur="hideEmails()" />
+            <div id="email-sugg" style="display:none; position:absolute; top:calc(100% + 4px); left:0; right:0;
+              background:#1a1040; border:1.5px solid #7c5cbf; border-radius:10px; z-index:50; overflow:hidden;">
+              <div class="email-opt" onmousedown="pickEmail('jamesmatthewobra5@gmail.com')">
+                <i class="fas fa-envelope mr-2" style="color:#a07de0;"></i>jamesmatthewobra5@gmail.com
+              </div>
+              <div class="email-opt" onmousedown="pickEmail('khristiandera03@gmail.com')">
+                <i class="fas fa-envelope mr-2" style="color:#a07de0;"></i>khristiandera03@gmail.com
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Message</label>
+          <textarea id="contact-message" rows="5" placeholder="Write your message here..." class="ai-input w-full resize-none"></textarea>
+        </div>
+        <button id="send-btn" onclick="sendMessage()" class="btn-primary w-full justify-center">          
+          <i class="fas fa-paper-plane mr-2"></i>Send Message
+        </button>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="flex flex-col gap-6" data-aos="fade-left">
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold mb-4 text-accent">Connect With Us</h3>
+        <div class="space-y-4">
+          <a href="#" class="contact-info-row">
+            <div class="contact-icon-box"><i class="fab fa-github"></i></div>
+            <div>
+              <p class="font-semibold text-sm">GitHub</p>
+              <p class="text-gray-400 text-xs">github.com/kdjo-dev</p>
+            </div>
+          </a>
+          <a href="#" class="contact-info-row">
+            <div class="contact-icon-box"><i class="fab fa-linkedin"></i></div>
+            <div>
+              <p class="font-semibold text-sm">LinkedIn</p>
+              <p class="text-gray-400 text-xs">linkedin.com/in/kdjo-dev</p>
+            </div>
+          </a>
+          <a href="mailto:contact@kdjo.dev" class="contact-info-row">
+            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+            <div>
+              <p class="font-semibold text-sm">Gmail</p>
+              <p class="text-gray-400 text-xs">contact@kdjo.dev</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Map Placeholder -->
+      <div class="glass-card rounded-2xl p-6 flex-1">
+        <h3 class="text-lg font-bold mb-4 text-accent"><i class="fas fa-map-marker-alt mr-2"></i>Location</h3>
+        <div class="map-placeholder rounded-xl">
+          <i class="fas fa-map-marked-alt text-4xl text-accent opacity-50 mb-2"></i>
+          <p class="text-gray-400 text-sm">Philippines</p>
+          <p class="text-gray-500 text-xs">Available for remote work worldwide</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Email Autocomplete -->
+<style>
+  .email-opt {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #b0b0d8;
+    cursor: pointer;
+  }
+  .email-opt:hover { background: #2e2e5e; color: #fff; }
+</style>
+<script>
+  const emailList = ['jamesmatthewobra5@gmail.com', 'khristiandera03@gmail.com'];
+
+  function filterEmails(el) {
+    const val = el.value.toLowerCase();
+    const box = document.getElementById('email-sugg');
+    const opts = box.querySelectorAll('.email-opt');
+    let visible = false;
+    opts.forEach((opt, i) => {
+      const match = emailList[i].includes(val);
+      opt.style.display = match ? 'block' : 'none';
+      if (match) visible = true;
+    });
+    box.style.display = visible ? 'block' : 'none';
+  }
+
+  function showEmails() {
+    document.getElementById('email-sugg').style.display = 'block';
+  }
+
+  function hideEmails() {
+    setTimeout(() => { document.getElementById('email-sugg').style.display = 'none'; }, 150);
+  }
+
+  function pickEmail(email) {
+    document.getElementById('contact-email').value = email;
+    document.getElementById('email-sugg').style.display = 'none';
+  }
+</script>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init("YenTyCJWAWj3BzU7U");
+
+  async function sendMessage() {
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+
+    if (!name || !email || !message) return alert('Please fill in all fields.');
+
+    const btn = document.getElementById('send-btn');
+    const successBox = document.getElementById('contact-success');
+    const errorBox = document.getElementById('contact-error');
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+    successBox.classList.add('hidden');
+    errorBox.classList.add('hidden');
+
+    emailjs.send("service_g1oynbi", "template_ou94u5t", {
+      from_name: name,
+      from_email: email,
+      message: message
+    }).then(function() {
+      successBox.classList.remove('hidden');
+      document.getElementById('contact-name').value = '';
+      document.getElementById('contact-email').value = '';
+      document.getElementById('contact-message').value = '';
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Send Message';
+    }, function(error) {
+      errorBox.classList.remove('hidden');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Send Message';
+      console.error('EmailJS error:', error);
+    });
+  }
+</script>
+{% endblock %}

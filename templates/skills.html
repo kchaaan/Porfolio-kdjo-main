@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Skills | KD & JO Portfolio Hub{% endblock %}
+{% block content %}
+
+<section class="pt-28 pb-10 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">
+      Our <span class="gradient-text">Skills</span>
+    </h1>
+    <p class="text-gray-400 text-lg" data-aos="fade-up" data-aos-delay="100">Technical expertise and soft skills that power our projects.</p>
+  </div>
+</section>
+
+<!-- Technical Skills Progress Bars -->
+<section class="py-12 px-4">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-2xl font-bold mb-10 text-center" data-aos="fade-up">
+      <i class="fas fa-code text-accent mr-2"></i>Technical Skills
+    </h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {% set tech_skills = [
+        ('Python', 88, 'fab fa-python'),
+        ('Flask', 82, 'fas fa-flask'),
+        ('HTML / CSS', 90, 'fab fa-html5'),
+        ('JavaScript', 75, 'fab fa-js'),
+        ('Tailwind CSS', 85, 'fas fa-wind'),
+        ('MySQL', 70, 'fas fa-database'),
+        ('GitHub', 80, 'fab fa-github'),
+        ('OpenAI API', 72, 'fas fa-robot'),
+      ] %}
+      {% for name, pct, icon in tech_skills %}
+      <div class="skill-bar-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 50 }}">
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-semibold flex items-center gap-2">
+            <i class="{{ icon }} text-accent"></i>{{ name }}
+          </span>
+          <span class="text-accent text-sm font-bold">{{ pct }}%</span>
+        </div>
+        <div class="skill-bar-bg">
+          <div class="skill-bar-fill" data-width="{{ pct }}"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Soft Skills Circular Indicators -->
+<section class="py-12 px-4">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-2xl font-bold mb-10 text-center" data-aos="fade-up">
+      <i class="fas fa-star text-accent mr-2"></i>Soft Skills
+    </h2>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+      {% set soft_skills = [
+        ('Leadership', 80, 'fas fa-crown'),
+        ('Communication', 88, 'fas fa-comments'),
+        ('Teamwork', 92, 'fas fa-users'),
+        ('Problem Solving', 85, 'fas fa-puzzle-piece'),
+        ('Time Management', 78, 'fas fa-clock'),
+      ] %}
+      {% for name, pct, icon in soft_skills %}
+      <div class="circular-skill-card" data-aos="zoom-in" data-aos-delay="{{ loop.index * 80 }}">
+        <div class="circular-progress" data-percentage="{{ pct }}">
+          <svg class="circular-svg" viewBox="0 0 80 80">
+            <circle class="circle-bg" cx="40" cy="40" r="32"/>
+            <circle class="circle-fill" cx="40" cy="40" r="32" data-pct="{{ pct }}"/>
+          </svg>
+          <div class="circular-inner">
+            <i class="{{ icon }} text-accent text-lg"></i>
+            <span class="text-xs font-bold text-white">{{ pct }}%</span>
+          </div>
+        </div>
+        <p class="text-center text-gray-300 text-xs mt-3 font-semibold">{{ name }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Tools & Technologies -->
+<section class="py-12 px-4 mb-10">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-2xl font-bold mb-10 text-center" data-aos="fade-up">
+      <i class="fas fa-toolbox text-accent mr-2"></i>Tools & Technologies
+    </h2>
+    <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="100">
+      {% set tools = ['Python','Flask','HTML5','CSS3','JavaScript','Tailwind CSS','MySQL','GitHub','OpenAI API','VS Code','Postman','Figma'] %}
+      {% for tool in tools %}
+      <span class="tool-badge">{{ tool }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Animate progress bars on scroll
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => observer.observe(b));
+
+  // Animate circular SVG strokes
+  document.querySelectorAll('.circle-fill').forEach(circle => {
+    const pct = circle.dataset.pct;
+    const r = 32;
+    const circumference = 2 * Math.PI * r;
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = circumference;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const offset = circumference - (pct / 100) * circumference;
+          circle.style.strokeDashoffset = offset;
+        }
+      });
+    }, { threshold: 0.3 });
+    obs.observe(circle);
+  });
+</script>
+{% endblock %}

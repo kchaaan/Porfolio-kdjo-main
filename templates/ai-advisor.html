@@ -1,0 +1,555 @@
+{% extends "base.html" %}
+{% block title %}AI Career Advisor | KD & JO Portfolio Hub{% endblock %}
+{% block content %}
+
+<section class="pt-28 pb-10 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">
+      AI Career <span class="gradient-text">Advisor</span>
+    </h1>
+    <p class="text-gray-400 text-lg" data-aos="fade-up" data-aos-delay="100">Explore different career paths in tech with learning roadmaps and essential skills.</p>
+  </div>
+</section>
+
+<!-- Career Paths -->
+<section class="py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Full-Stack Developer Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">Full-Stack Developer</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Frontend</span>
+            <span class="skill-tag">Backend</span>
+            <span class="skill-tag">Database</span>
+            <span class="skill-tag">DevOps</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> HTML, CSS, JavaScript Fundamentals</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> Python, Flask, Node.js, Databases</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> React, Docker, Cloud (AWS/GCP)</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">React</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Node.js</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">MongoDB</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Docker</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">AWS</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Git</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backend Engineer Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-server"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">Backend Engineer</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">APIs</span>
+            <span class="skill-tag">Databases</span>
+            <span class="skill-tag">Security</span>
+            <span class="skill-tag">Performance</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> Python/Java Basics, SQL Fundamentals</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> REST APIs, Advanced SQL, Authentication</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> Microservices, Kubernetes, Cloud Deployment</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Python</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">PostgreSQL</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Redis</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Kubernetes</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">GraphQL</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI/ML Engineer Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="300">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">AI/ML Engineer</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Math</span>
+            <span class="skill-tag">ML Models</span>
+            <span class="skill-tag">Data Analysis</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> Python, Statistics, Linear Algebra</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> TensorFlow, Scikit-learn, Model Training</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> Deep Learning, LLMs, Advanced NLP</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">TensorFlow</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">PyTorch</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Pandas</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Jupyter</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">OpenAI API</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Hugging Face</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frontend Developer Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-paintbrush"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">Frontend Developer</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">UI/UX</span>
+            <span class="skill-tag">Responsive</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> HTML, CSS, JavaScript Basics</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> React, Vue.js, State Management</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> Performance, Testing, Accessibility</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">React</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Vue.js</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Tailwind CSS</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">TypeScript</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Webpack</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Jest</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DevOps Engineer Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">DevOps Engineer</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Infrastructure</span>
+            <span class="skill-tag">Automation</span>
+            <span class="skill-tag">CI/CD</span>
+            <span class="skill-tag">Monitoring</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> Linux, Networking, Shell Scripting</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> Docker, Kubernetes, Jenkins</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> Infrastructure as Code, Cloud</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Docker</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Kubernetes</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Jenkins</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Terraform</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">AWS</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Prometheus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Scientist Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="300">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">Data Scientist</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Statistics</span>
+            <span class="skill-tag">Data Analysis</span>
+            <span class="skill-tag">Visualization</span>
+            <span class="skill-tag">SQL</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> Statistics, Python, SQL, Excel</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> Data Cleaning, Visualization, Tableau</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> Machine Learning, Big Data, Spark</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Python</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">SQL</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Pandas</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Tableau</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Power BI</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Spark</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Developer Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">Mobile Developer</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Swift/Kotlin</span>
+            <span class="skill-tag">Responsive</span>
+            <span class="skill-tag">APIs</span>
+            <span class="skill-tag">UI/UX</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> Swift or Kotlin, Mobile Basics</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> UI Design, APIs, Firebase</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> App Publishing, Testing</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Swift</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Kotlin</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">React Native</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Firebase</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Xcode</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Android Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cloud Architect Path -->
+      <div class="glass-card rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-5xl text-accent mb-4 text-center">
+          <i class="fas fa-cloud"></i>
+        </div>
+        <h3 class="text-2xl font-bold mb-4 text-center">Cloud Architect</h3>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Core Skills:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Cloud Platforms</span>
+            <span class="skill-tag">Architecture</span>
+            <span class="skill-tag">Security</span>
+            <span class="skill-tag">Scalability</span>
+          </div>
+        </div>
+        <div class="mb-6">
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Learning Roadmap:</p>
+          <ol class="text-gray-300 text-sm space-y-2">
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 1:</strong> AWS/Azure/GCP, Networking</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 2:</strong> Infrastructure, Security, Compliance</li>
+            <li class="border-l-2 border-accent pl-3"><strong class="text-white">Phase 3:</strong> Enterprise Solutions, Optimization</li>
+          </ol>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm font-semibold mb-3 uppercase">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">AWS</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Azure</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">GCP</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Networking</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">IAM</span>
+            <span class="text-xs bg-purple-900/50 px-3 py-1 rounded border border-purple-700">Load Balancing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill Matcher Section -->
+<section class="py-20 px-4">
+  <div class="max-w-4xl mx-auto">
+    <div class="glass-card rounded-2xl p-10" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-2 text-center">
+        <i class="fas fa-search text-accent mr-2"></i>Find Your <span class="gradient-text">Career Path</span>
+      </h2>
+      <p class="text-gray-400 text-center mb-8">Enter your skills and get career path suggestions</p>
+      
+      <div class="mb-8">
+        <label class="block text-sm font-semibold mb-3">Your Skills</label>
+        <div class="flex gap-2 mb-4">
+          <input 
+            type="text" 
+            id="skill-input" 
+            placeholder="e.g., Python, React, JavaScript..." 
+            class="flex-1 bg-purple-900/20 border border-purple-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+          <button 
+            onclick="addSkill()" 
+            class="btn-primary px-6"
+          >
+            <i class="fas fa-plus mr-2"></i>Add
+          </button>
+        </div>
+
+        <!-- Selected Skills Display -->
+        <div id="skills-container" class="flex flex-wrap gap-2 mb-6 min-h-10">
+          <!-- Skills will be added here -->
+        </div>
+
+        <!-- Suggested Careers -->
+        <div id="suggestions-container" class="mt-8">
+          <!-- Suggestions will appear here -->
+        </div>
+      </div>
+
+      <button onclick="clearSkills()" class="btn-outline w-full">
+        <i class="fas fa-trash mr-2"></i>Clear All
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Reference -->
+<section class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="glass-card rounded-2xl p-10" data-aos="fade-up">
+      <h2 class="text-2xl font-bold mb-6 text-center">Choose Your Path</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="inline-block p-4 rounded-full bg-purple-900/30 mb-4">
+            <i class="fas fa-lightbulb text-3xl text-accent"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Passion First</h3>
+          <p class="text-gray-400 text-sm">Choose a path that genuinely interests you. Your passion will drive your learning.</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-block p-4 rounded-full bg-purple-900/30 mb-4">
+            <i class="fas fa-tasks text-3xl text-accent"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Follow the Roadmap</h3>
+          <p class="text-gray-400 text-sm">Each path has 3 phases. Complete projects and build portfolio pieces.</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-block p-4 rounded-full bg-purple-900/30 mb-4">
+            <i class="fas fa-chart-line text-3xl text-accent"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Continuous Growth</h3>
+          <p class="text-gray-400 text-sm">Tech evolves quickly. Keep learning and experimenting with new tools.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Skill to Career Path Mapping
+  const skillToCareers = {
+    'python': ['Full-Stack Developer', 'Backend Engineer', 'AI/ML Engineer', 'Data Scientist'],
+    'javascript': ['Full-Stack Developer', 'Frontend Developer', 'Mobile Developer'],
+    'react': ['Full-Stack Developer', 'Frontend Developer'],
+    'vue': ['Frontend Developer'],
+    'node.js': ['Full-Stack Developer', 'Backend Engineer'],
+    'sql': ['Backend Engineer', 'Data Scientist'],
+    'postgresql': ['Backend Engineer', 'Data Scientist'],
+    'docker': ['Full-Stack Developer', 'Backend Engineer', 'DevOps Engineer', 'Cloud Architect'],
+    'kubernetes': ['Backend Engineer', 'DevOps Engineer', 'Cloud Architect'],
+    'graphql': ['Backend Engineer', 'Full-Stack Developer'],
+    'tensorflow': ['AI/ML Engineer', 'Data Scientist'],
+    'pytorch': ['AI/ML Engineer', 'Data Scientist'],
+    'machine learning': ['AI/ML Engineer', 'Data Scientist'],
+    'ai': ['AI/ML Engineer', 'Data Scientist'],
+    'ml': ['AI/ML Engineer', 'Data Scientist'],
+    'nlp': ['AI/ML Engineer', 'Data Scientist'],
+    'deep learning': ['AI/ML Engineer', 'Data Scientist'],
+    'html': ['Full-Stack Developer', 'Frontend Developer'],
+    'css': ['Full-Stack Developer', 'Frontend Developer'],
+    'flask': ['Full-Stack Developer', 'Backend Engineer'],
+    'aws': ['Full-Stack Developer', 'Backend Engineer', 'DevOps Engineer', 'Cloud Architect'],
+    'azure': ['Cloud Architect', 'DevOps Engineer'],
+    'gcp': ['Cloud Architect', 'DevOps Engineer'],
+    'mongodb': ['Full-Stack Developer', 'Backend Engineer'],
+    'api': ['Backend Engineer', 'Full-Stack Developer'],
+    'rest': ['Backend Engineer', 'Full-Stack Developer'],
+    'pandas': ['AI/ML Engineer', 'Data Scientist'],
+    'scikit-learn': ['AI/ML Engineer', 'Data Scientist'],
+    'hugging face': ['AI/ML Engineer', 'Data Scientist'],
+    'openai': ['AI/ML Engineer', 'Data Scientist'],
+    'tableau': ['Data Scientist'],
+    'power bi': ['Data Scientist'],
+    'spark': ['Data Scientist', 'Backend Engineer'],
+    'jenkins': ['DevOps Engineer'],
+    'terraform': ['DevOps Engineer', 'Cloud Architect'],
+    'swift': ['Mobile Developer'],
+    'kotlin': ['Mobile Developer'],
+    'react native': ['Mobile Developer'],
+    'firebase': ['Mobile Developer', 'Backend Engineer'],
+    'excel': ['Data Scientist'],
+    'statistics': ['Data Scientist', 'AI/ML Engineer'],
+    'linux': ['DevOps Engineer', 'Backend Engineer'],
+    'shell script': ['DevOps Engineer'],
+    'ci/cd': ['DevOps Engineer'],
+    'monitoring': ['DevOps Engineer'],
+    'ui/ux': ['Frontend Developer', 'Mobile Developer'],
+    'tailwind': ['Frontend Developer', 'Full-Stack Developer'],
+    'typescript': ['Frontend Developer', 'Full-Stack Developer'],
+    'webpack': ['Frontend Developer'],
+    'jest': ['Frontend Developer'],
+  };
+
+  let selectedSkills = [];
+
+  function addSkill() {
+    const input = document.getElementById('skill-input');
+    const skill = input.value.trim().toLowerCase();
+    
+    if (skill && !selectedSkills.includes(skill)) {
+      selectedSkills.push(skill);
+      input.value = '';
+      renderSkills();
+      updateSuggestions();
+    }
+  }
+
+  function removeSkill(skill) {
+    selectedSkills = selectedSkills.filter(s => s !== skill);
+    renderSkills();
+    updateSuggestions();
+  }
+
+  function renderSkills() {
+    const container = document.getElementById('skills-container');
+    container.innerHTML = selectedSkills.map(skill => `
+      <span class="inline-flex items-center gap-2 bg-accent/20 border border-accent px-3 py-1 rounded-full">
+        <span class="capitalize font-medium">${skill}</span>
+        <button onclick="removeSkill('${skill}')" class="text-accent hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </span>
+    `).join('');
+  }
+
+  function updateSuggestions() {
+    const container = document.getElementById('suggestions-container');
+    
+    if (selectedSkills.length === 0) {
+      container.innerHTML = '';
+      return;
+    }
+
+    // Count matching careers
+    const careerCounts = {};
+    selectedSkills.forEach(skill => {
+      const careers = skillToCareers[skill] || [];
+      careers.forEach(career => {
+        careerCounts[career] = (careerCounts[career] || 0) + 1;
+      });
+    });
+
+    // Sort by match count
+    const sortedCareers = Object.entries(careerCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([career, count]) => career);
+
+    if (sortedCareers.length === 0) {
+      container.innerHTML = `
+        <div class="text-center py-8">
+          <i class="fas fa-info-circle text-accent text-3xl mb-3"></i>
+          <p class="text-gray-400">No matching careers found for these skills. Try other skills!</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="border-t border-purple-700 pt-6">
+        <h3 class="text-lg font-semibold mb-4"><i class="fas fa-rocket text-accent mr-2"></i>Suggested Career Paths</h3>
+        <div class="space-y-3">
+          ${sortedCareers.map(career => {
+            const careerLinks = {
+              'Full-Stack Developer': 'https://www.google.com/search?q=full+stack+developer+career+path+2024',
+              'Backend Engineer': 'https://www.google.com/search?q=backend+engineer+career+path+skills',
+              'AI/ML Engineer': 'https://www.google.com/search?q=AI+ML+engineer+career+path+machine+learning',
+              'Frontend Developer': 'https://www.google.com/search?q=frontend+developer+career+path+React',
+              'DevOps Engineer': 'https://www.google.com/search?q=DevOps+engineer+career+path+skills',
+              'Data Scientist': 'https://www.google.com/search?q=data+scientist+career+path+learning',
+              'Mobile Developer': 'https://www.google.com/search?q=mobile+developer+career+path+iOS+Android',
+              'Cloud Architect': 'https://www.google.com/search?q=cloud+architect+career+path+AWS+Azure'
+            };
+            const careerUrl = careerLinks[career] || 'https://www.google.com/search?q=' + career.replace(/\s+/g, '+');
+            return `
+            <div class="flex items-center gap-3 p-4 bg-purple-900/30 rounded-lg border border-purple-700/50">
+              <div class="flex-1">
+                <h4 class="font-semibold text-white">${career}</h4>
+              </div>
+              <a href="${careerUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary py-1 px-3 text-sm">
+                <i class="fas fa-arrow-right mr-1"></i>Learn More
+              </a>
+            </div>
+          `}).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function clearSkills() {
+    selectedSkills = [];
+    document.getElementById('skill-input').value = '';
+    renderSkills();
+    updateSuggestions();
+  }
+
+  // Allow Enter key to add skill
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('skill-input');
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        addSkill();
+      }
+    });
+  });
+</script>
+{% endblock %}

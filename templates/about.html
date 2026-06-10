@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}About | KD & JO Portfolio Hub{% endblock %}
+{% block content %}
+
+<section class="pt-28 pb-10 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">
+      About <span class="gradient-text">Us</span>
+    </h1>
+    <p class="text-gray-400 text-lg" data-aos="fade-up" data-aos-delay="100">The story behind the duo — our backgrounds, goals, and what drives us.</p>
+  </div>
+</section>
+
+<!-- Khristian Dera -->
+<section class="py-12 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass-card rounded-2xl p-8 md:p-12" data-aos="fade-up">
+      <div class="flex flex-col md:flex-row gap-8 items-start">
+        <div class="flex-shrink-0 text-center md:text-left">
+          <div class="profile-avatar-lg mx-auto md:mx-0 overflow-hidden rounded-2xl border-2 border-accent shadow-lg w-48 h-64">
+            <img src="{{ url_for('static', filename='images/Khristiandera.jpg') }}" alt="Khristian Dera" class="w-full h-full object-cover">
+          </div>
+          <h2 class="text-2xl font-bold mt-4">Khristian Dera</h2>
+          <p class="text-accent text-sm font-semibold tracking-widest uppercase">Web Developer</p>
+        </div>
+        <div class="flex-1">
+          <div class="mb-6">
+            <h3 class="section-label">Personal Introduction</h3>
+            <p class="text-gray-300 leading-relaxed">Hi! I'm Khristian Dera, an aspiring software developer with a strong passion for web development and UI design. I love turning ideas into functional, beautiful digital experiences. I thrive in collaborative environments and am always eager to learn new technologies.</p>
+          </div>
+          <div class="mb-6">
+            <h3 class="section-label">Educational Background</h3>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <p class="font-semibold text-white">Bachelor of Science in Information Technology</p>
+                <p class="text-gray-400 text-sm">Current Student · 2023 – Present</p>
+              </div>
+            </div>
+          </div>
+          <div class="mb-6">
+            <h3 class="section-label">Career Objective</h3>
+            <p class="text-gray-300 leading-relaxed">To become a full-stack web developer who builds innovative solutions that make a real impact. I aim to join a forward-thinking tech company where I can grow, contribute, and lead meaningful projects.</p>
+          </div>
+          <div class="mb-6">
+            <h3 class="section-label">Strengths</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="strength-tag"><i class="fas fa-bolt mr-1 text-accent"></i>Fast Learner</span>
+              <span class="strength-tag"><i class="fas fa-paint-brush mr-1 text-accent"></i>Creative Thinker</span>
+              <span class="strength-tag"><i class="fas fa-users mr-1 text-accent"></i>Team Player</span>
+              <span class="strength-tag"><i class="fas fa-bullseye mr-1 text-accent"></i>Detail-Oriented</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="section-label">Technical Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Flask</span>
+              <span class="skill-tag">HTML/CSS</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="max-w-5xl mx-auto px-4">
+  <div class="divider-glow"></div>
+</div>
+
+<!-- James Obra -->
+<section class="py-12 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass-card rounded-2xl p-8 md:p-12" data-aos="fade-up">
+      <div class="flex flex-col md:flex-row gap-8 items-start">
+        <div class="flex-shrink-0 text-center md:text-left">
+          <div class="profile-avatar-lg mx-auto md:mx-0 overflow-hidden rounded-2xl border-2 border-accent shadow-lg w-48 h-64">
+            <img src="{{ url_for('static', filename='images/JamesObra.jpg') }}" alt="James Obra" class="w-full h-full object-cover">
+          </div>
+          <h2 class="text-2xl font-bold mt-4">James Obra</h2>
+          <p class="text-accent text-sm font-semibold tracking-widest uppercase">Software Developer</p>
+        </div>
+        <div class="flex-1">
+          <div class="mb-6">
+            <h3 class="section-label">Personal Introduction</h3>
+            <p class="text-gray-300 leading-relaxed">Hey there! I'm James Obra, a tech enthusiast who is passionate about AI, software engineering, and building tools that solve real-world problems. I enjoy the challenge of complex systems and love exploring the intersection of creativity and code.</p>
+          </div>
+          <div class="mb-6">
+            <h3 class="section-label">Educational Background</h3>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <p class="font-semibold text-white">Bachelor of Science in Information Technology</p>
+                <p class="text-gray-400 text-sm">Current Student · 2023 – present</p>
+              </div>
+            </div>
+          </div>
+          <div class="mb-6">
+            <h3 class="section-label">Career Objective</h3>
+            <p class="text-gray-300 leading-relaxed">To build intelligent software systems that push the boundaries of what's possible. My goal is to specialize in AI-driven applications and become a software engineer at an innovative company where technology meets purpose.</p>
+          </div>
+          <div class="mb-6">
+            <h3 class="section-label">Strengths</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="strength-tag"><i class="fas fa-brain mr-1 text-accent"></i>Analytical Mind</span>
+              <span class="strength-tag"><i class="fas fa-lightbulb mr-1 text-accent"></i>Innovative</span>
+              <span class="strength-tag"><i class="fas fa-clock mr-1 text-accent"></i>Time-Efficient</span>
+              <span class="strength-tag"><i class="fas fa-handshake mr-1 text-accent"></i>Collaborative</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="section-label">Technical Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">AI/ML Basics</span>
+              <span class="skill-tag">Flask</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">OpenAI API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

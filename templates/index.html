@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Home | KD & JO Portfolio Hub{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="min-h-screen flex items-center justify-center relative pt-16">
+  <div class="hero-glow"></div>
+  <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+    <div data-aos="fade-down" data-aos-duration="800">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-widest uppercase mb-6 glass border border-purple-500/40 text-accent">
+        ✦ Future Software Developers ✦
+      </span>
+    </div>
+    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6" data-aos="fade-up" data-aos-delay="100">
+      Building Digital Solutions<br>
+      <span class="gradient-text">with Creativity</span><br>
+      <span class="text-white">and Innovation</span>
+    </h1>
+    <p class="text-gray-300 text-lg md:text-xl mb-4" data-aos="fade-up" data-aos-delay="200">
+      Duo Portfolio of <span class="text-accent font-semibold">Khristian Dera</span> & <span class="text-accent font-semibold">James Obra</span>
+    </p>
+    <p class="text-gray-400 mb-10" data-aos="fade-up" data-aos-delay="250">
+      <span id="typed-text"></span>
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="350">
+      <a href="/projects" class="btn-primary">
+        <i class="fas fa-code mr-2"></i>View Projects
+      </a>
+      <a href="/contact" class="btn-outline">
+        <i class="fas fa-paper-plane mr-2"></i>Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Profile Cards -->
+<section class="py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-4" data-aos="fade-up">
+      Meet the <span class="gradient-text">Developers</span>
+    </h2>
+    <p class="text-gray-400 text-center mb-14" data-aos="fade-up" data-aos-delay="100">Two minds. One vision. Infinite possibilities.</p>
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Khristian -->
+      <div class="profile-card" data-aos="fade-right" data-aos-delay="100">
+        <div class="profile-avatar overflow-hidden rounded-lg border-2 border-accent w-32 h-40 mx-auto">
+          <img src="{{ url_for('static', filename='images/Khristiandera.jpg') }}" alt="Khristian Dera" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-2xl font-bold mt-4 mb-1">Khristian Dera</h3>
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-4">Web Developer · IT Innovator</p>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">Passionate about building clean, functional web applications. Loves blending design and code to create memorable digital experiences.</p>
+        <div class="flex flex-wrap gap-2 justify-center">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">MySQL</span>
+        </div>
+      </div>
+      <!-- James -->
+      <div class="profile-card" data-aos="fade-left" data-aos-delay="200">
+        <div class="profile-avatar overflow-hidden rounded-lg border-2 border-accent w-32 h-40 mx-auto">
+          <img src="{{ url_for('static', filename='images/JamesObra.jpg') }}" alt="James Obra" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-2xl font-bold mt-4 mb-1">James Obra</h3>
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-4">Software Developer · AI Enthusiast</p>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">Driven by curiosity and innovation. Focused on AI-powered solutions and modern backend development with a flair for problem-solving.</p>
+        <div class="flex flex-wrap gap-2 justify-center">
+          <span class="skill-tag">AI/ML</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Stats -->
+<section class="py-16 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass-card rounded-2xl p-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-aos="zoom-in">
+      <div class="stat-item">
+        <div class="text-4xl font-extrabold gradient-text mb-1">3+</div>
+        <div class="text-gray-400 text-sm">Projects Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-4xl font-extrabold gradient-text mb-1">10+</div>
+        <div class="text-gray-400 text-sm">Skills Mastered</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-4xl font-extrabold gradient-text mb-1">2</div>
+        <div class="text-gray-400 text-sm">Developers</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-4xl font-extrabold gradient-text mb-1">AI</div>
+        <div class="text-gray-400 text-sm">Powered Features</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  new Typed('#typed-text', {
+    strings: [
+      'Web Developers 💻',
+      'IT Innovators 🚀',
+      'Future Software Engineers ⚡',
+      'Problem Solvers 🧩',
+    ],
+    typeSpeed: 60,
+    backSpeed: 40,
+    loop: true
+  });
+</script>
+{% endblock %}

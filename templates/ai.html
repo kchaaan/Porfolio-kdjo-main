@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant | KD & JO Portfolio Hub{% endblock %}
+{% block content %}
+
+<section class="pt-28 pb-10 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full glass border border-purple-500/40 text-accent text-xs font-bold tracking-widest uppercase mb-6" data-aos="fade-down">
+      <i class="fas fa-robot animate-pulse"></i> AI Powered
+    </div>
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up">
+      AI <span class="gradient-text">Career Assistant</span>
+    </h1>
+    <p class="text-gray-400 text-lg" data-aos="fade-up" data-aos-delay="100">Powered by OpenAI — your intelligent guide to a successful tech career.</p>
+  </div>
+</section>
+
+<section class="py-8 px-4">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-1 gap-10">
+
+    <!-- Skill Recommendation -->
+    <div class="ai-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="ai-card-header">
+        <i class="fas fa-lightbulb text-accent text-2xl"></i>
+        <div>
+          <h2 class="text-xl font-bold">AI Skill Recommendation</h2>
+          <p class="text-gray-400 text-sm">Enter your career goal and get a personalized learning roadmap.</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <div class="flex gap-3">
+          <input id="skill-input" type="text" placeholder="e.g. I want to become a Web Developer"
+            class="ai-input flex-1" />
+          <button onclick="getSkillRecommendation()" class="btn-primary whitespace-nowrap">
+            <i class="fas fa-magic mr-2"></i>Recommend
+          </button>
+        </div>
+        <div id="skill-result" class="ai-result hidden"></div>
+      </div>
+    </div>
+
+    <!-- Resume Analyzer -->
+    <div class="ai-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="ai-card-header">
+        <i class="fas fa-file-alt text-accent text-2xl"></i>
+        <div>
+          <h2 class="text-xl font-bold">AI Resume Analyzer</h2>
+          <p class="text-gray-400 text-sm">Paste your resume text and get AI-powered improvement suggestions.</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <textarea id="resume-input" rows="5" placeholder="Paste your resume text here..."
+          class="ai-input w-full resize-none mb-3"></textarea>
+        <button onclick="analyzeResume()" class="btn-primary">
+          <i class="fas fa-search mr-2"></i>Analyze Resume
+        </button>
+        <div id="resume-result" class="ai-result hidden"></div>
+      </div>
+    </div>
+
+    <!-- Project Idea Generator -->
+    <div class="ai-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="ai-card-header">
+        <i class="fas fa-code-branch text-accent text-2xl"></i>
+        <div>
+          <h2 class="text-xl font-bold">AI Project Idea Generator</h2>
+          <p class="text-gray-400 text-sm">Select your skill level and let AI generate project ideas for you.</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <div class="flex flex-wrap gap-3 mb-4">
+          <button class="level-btn active" data-level="beginner" onclick="setLevel(this, 'beginner')">
+            <i class="fas fa-seedling mr-1"></i>Beginner
+          </button>
+          <button class="level-btn" data-level="intermediate" onclick="setLevel(this, 'intermediate')">
+            <i class="fas fa-fire mr-1"></i>Intermediate
+          </button>
+          <button class="level-btn" data-level="advanced" onclick="setLevel(this, 'advanced')">
+            <i class="fas fa-rocket mr-1"></i>Advanced
+          </button>
+        </div>
+        <button onclick="generateProjectIdeas()" class="btn-primary">
+          <i class="fas fa-wand-magic-sparkles mr-2"></i>Generate Ideas
+        </button>
+        <div id="project-result" class="ai-result hidden"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let selectedLevel = 'beginner';
+
+  function setLevel(btn, level) {
+    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedLevel = level;
+  }
+
+  function showLoading(id) {
+    const el = document.getElementById(id);
+    el.classList.remove('hidden');
+    el.innerHTML = `<div class="flex items-center gap-3 text-accent"><i class="fas fa-spinner fa-spin text-xl"></i><span>AI is thinking...</span></div>`;
+  }
+
+  function showResult(id, text) {
+    const el = document.getElementById(id);
+    el.classList.remove('hidden');
+    el.innerHTML = `<pre class="whitespace-pre-wrap text-gray-300 text-sm leading-relaxed">${text}</pre>`;
+  }
+
+  async function getSkillRecommendation() {
+    const goal = document.getElementById('skill-input').value.trim();
+    if (!goal) return alert('Please enter your career goal.');
+    showLoading('skill-result');
+    try {
+      const res = await fetch('/api/skill-recommendation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ goal })
+      });
+      const data = await res.json();
+      showResult('skill-result', data.result);
+    } catch (e) {
+      showResult('skill-result', 'Error connecting to AI service.');
+    }
+  }
+
+  async function analyzeResume() {
+    const resumeText = document.getElementById('resume-input').value.trim();
+    if (!resumeText) return alert('Please paste your resume text.');
+    showLoading('resume-result');
+    try {
+      const formData = new FormData();
+      formData.append('resume_text', resumeText);
+      const res = await fetch('/api/resume-analyzer', { method: 'POST', body: formData });
+      const data = await res.json();
+      showResult('resume-result', data.result);
+    } catch (e) {
+      showResult('resume-result', 'Error connecting to AI service.');
+    }
+  }
+
+  async function generateProjectIdeas() {
+    showLoading('project-result');
+    try {
+      const res = await fetch('/api/project-ideas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ level: selectedLevel })
+      });
+      const data = await res.json();
+      showResult('project-result', data.result);
+    } catch (e) {
+      showResult('project-result', 'Error connecting to AI service.');
+    }
+  }
+</script>
+{% endblock %}

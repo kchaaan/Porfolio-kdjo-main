@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}KD & JO Portfolio Hub{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5B21B6',
+            secondary: '#7C3AED',
+            accent: '#A855F7',
+            dark: '#0F172A',
+            card: '#1E1B4B',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark text-white font-sans overflow-x-hidden">
+
+  <!-- Particles Background -->
+  <div id="particles-bg"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="logo-text text-xl font-bold">
+          <span class="text-accent">KD</span> & <span class="text-accent">JO</span>
+        </a>
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+          <a href="/about" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+          <a href="/skills" class="nav-link {% if request.endpoint == 'skills' %}active{% endif %}">Skills</a>
+          <a href="/projects" class="nav-link {% if request.endpoint == 'projects' %}active{% endif %}">Projects</a>
+          <a href="/ai-advisor" class="nav-link {% if request.endpoint == 'ai_advisor' %}active{% endif %}">
+            <i class="fas fa-brain mr-1 text-accent"></i>AI Advisor
+          </a>
+          <a href="/contact" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+        </div>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden glass-dark px-4 pb-4">
+      <a href="/" class="mobile-nav-link">Home</a>
+      <a href="/about" class="mobile-nav-link">About</a>
+      <a href="/skills" class="mobile-nav-link">Skills</a>
+      <a href="/projects" class="mobile-nav-link">Projects</a>
+      <a href="/ai-advisor" class="mobile-nav-link"><i class="fas fa-brain mr-1 text-accent"></i> AI Advisor</a>
+      <a href="/contact" class="mobile-nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="glass-dark border-t border-purple-800/30 mt-20 py-10">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="flex justify-center space-x-6 mb-6">
+          <a href="https://github.com/chaaaaaaaaaan" class="social-icon" target="_blank">
+        <i class="fab fa-github"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/khristian-dera-844a79333/" class="social-icon" target="_blank">
+        <i class="fab fa-linkedin"></i>
+    </a>
+
+    <a href="mailto:khristiandera03@gmail.com" class="social-icon">
+        <i class="fas fa-envelope"></i>
+    </a>
+      </div>
+      <p class="text-gray-400 text-sm">© 2026 <span class="text-accent">Khristian Dera</span> & <span class="text-accent">James Obra</span></p>
+      <p class="text-gray-500 text-xs mt-1">Built with Python Flask & AI Technology</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
